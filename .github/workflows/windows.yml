@@ -1,0 +1,18 @@
+name: Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar
+        run: cmake -B build -DPANDA86_TESTS=ON
+      - name: Compilar
+        run: cmake --build build --config Release --parallel
+      - name: Pruebas DSP
+        run: ./build/Panda86Tests_artefacts/Release/Panda86Tests.exe
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PANDA86-VST3-Windows
+          path: build/Panda86_artefacts/Release/VST3/
